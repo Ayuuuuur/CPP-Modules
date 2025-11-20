@@ -1,4 +1,4 @@
-NAME = zombie
+NAME = Zombie
 CC = c++
 CFLAGS = -Wall -Wextra -Werror -std=c++98 #-g -fsanitize=address
 
