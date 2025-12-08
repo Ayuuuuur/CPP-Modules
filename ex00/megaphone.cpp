@@ -15,7 +15,6 @@ void letter::to_upper(std::string str)
         std::cout << str[i] ;
         i++;
     }
-    std::cout << ' ';
 }
 
 int main(int ac, char **av)
@@ -28,7 +27,13 @@ int main(int ac, char **av)
     while(av[i])
     {
         p.to_upper(av[i]);
+        if(av[i + 1] == NULL)
+        {
+            std::cout << "\n";
+            break;
+        }
+        std::cout << " ";
         i++;
     }
-    std::cout << "\n";
+    return ;
 }

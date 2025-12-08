@@ -1,13 +1,5 @@
 #include "phonebook.hpp"
 
-std::string formatColumn(const std::string& text) {
-    int width = 10;
-    if (text.length() > width)
-        return text.substr(0, width - 1) + ".";
-    else
-        return std::string(width - text.length(), ' ') + text;
-}
-
 int check_num(std::string str)
 {
     int i = 0;
@@ -22,41 +14,55 @@ int check_num(std::string str)
 
 void phonebook::searchcontact()
 {
-    std::string str = "";
-    int tmp = i;
-    if(i >= 8)
-        tmp = 7;
-    while (1)
-    {
-        std::cout << "Enter Index: ";
-        getline(std::cin, str);
-        if (std::cin.eof())
-            exit(1);
-        if (str != "")
-        {
+    std::string str;
+    int j = 0;
 
-            int j = std::atoi(str.c_str());
-            if (j > tmp || check_num(str) == 1)
-            {
-                std::cout << "--- Index not valid ---" << std::endl;
-                continue;
-            }
-            std::cout << "---------------------------------------------\n";
-            std::cout << "|" << formatColumn("Index")
-                      << "|" << formatColumn("First name")
-                      << "|" << formatColumn("Last name")
-                      << "|" << formatColumn("Nickname") << "|\n";
-            std::cout << "---------------------------------------------\n";
-            std::cout << "|" << formatColumn(str)
-                      << "|" << formatColumn(arr[j].getfirstname())
-                      << "|" << formatColumn(arr[j].getlastname())
-                      << "|" << formatColumn(arr[j].getnickname()) << "|\n";
-            std::cout << "---------------------------------------------\n";
-        }
+    if (i == 0) {
+        std::cout << "--- No contacts available ---" << std::endl;
+        return;
     }
+    std::cout << "---------------------------------------------\n";
+    std::cout << "|" << std::setw(10) << "Index"
+              << "|" << std::setw(10) << "First name"
+              << "|" << std::setw(10) << "Last name"
+              << "|" << std::setw(10) << "Nickname" << "|\n";
+    std::cout << "---------------------------------------------\n";
+    while (j < i)
+    {
+        std::cout << "|" << std::setw(10) << j
+                  << "|" << std::setw(10) << (arr[j].getfirstname())
+                  << "|" << std::setw(10) << (arr[j].getlastname())
+                  << "|" << std::setw(10) << (arr[j].getnickname()) << "|\n";
+        j++;
+    }
+    std::cout << "---------------------------------------------\n";
+
+    std::cout << "Enter Index: ";
+    getline(std::cin, str);
+    if (std::cin.eof())
+        exit(1);
+
+    if (check_num(str)) {
+        std::cout << "--- Index must be a number ---" << std::endl;
+        return;
+    }
+
+    j = atoi(str.c_str());
+    if (j < 0 || j >= i) {
+        std::cout << "--- Invalid index ---" << std::endl;
+        return;
+    }
+
+    std::cout << "--- CONTACT DETAILS ---\n";
+    std::cout << "First name: " << arr[j].getfirstname() << std::endl;
+    std::cout << "Last name: " << arr[j].getlastname() << std::endl;
+    std::cout << "Nickname: " << arr[j].getnickname() << std::endl;
+    std::cout << "Phone number: " << arr[j].getnb() << std::endl;
+    std::cout << "Darkest secret: " << arr[j].getsecret() << std::endl;
 }
 
-void phonebook::addcontact(){
+void phonebook::addcontact()
+{
     std::string str = "";    
     int tmp = 0;
     

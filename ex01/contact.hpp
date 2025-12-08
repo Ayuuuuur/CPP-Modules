@@ -10,6 +10,7 @@ class contact{
         std::string nickname;
         std::string nb;
         std::string secret;
+        
     public:
         void setfirstname(std::string first);
         void setlastname(std::string last);
@@ -24,7 +25,6 @@ class contact{
         std::string getsecret();
 
         int check_nb(std::string str);
-
 };
 
 #endif

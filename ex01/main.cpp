@@ -18,7 +18,10 @@ int main()
         if(name == "ADD")
             phone.addcontact();
         else if(name == "SEARCH")
+        {
             phone.searchcontact();
+            continue;
+        }
         else if(name == "EXIT")
             break;
         else
