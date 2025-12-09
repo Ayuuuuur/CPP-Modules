@@ -12,12 +12,24 @@ int check_num(std::string str)
     return(0);
 }
 
+std::string trunc10(const std::string &s)
+{
+    if (s.length() > 10)
+        return s.substr(0, 9) + ".";
+    return s;
+}
+
 void phonebook::searchcontact()
 {
     std::string str;
-    int j = 0;
+    int count;
 
-    if (i == 0) {
+    if (i < 8)
+        count = i;
+    else
+        count = 8;
+    if (count == 0)
+    {
         std::cout << "--- No contacts available ---" << std::endl;
         return;
     }
@@ -27,128 +39,128 @@ void phonebook::searchcontact()
               << "|" << std::setw(10) << "Last name"
               << "|" << std::setw(10) << "Nickname" << "|\n";
     std::cout << "---------------------------------------------\n";
-    while (j < i)
+
+    for (int j = 0; j < count; j++)
     {
         std::cout << "|" << std::setw(10) << j
-                  << "|" << std::setw(10) << (arr[j].getfirstname())
-                  << "|" << std::setw(10) << (arr[j].getlastname())
-                  << "|" << std::setw(10) << (arr[j].getnickname()) << "|\n";
-        j++;
+                  << "|" << std::setw(10) << trunc10(arr[j].getfirstname())
+                  << "|" << std::setw(10) << trunc10(arr[j].getlastname())
+                  << "|" << std::setw(10) << trunc10(arr[j].getnickname())
+                  << "|\n";
+        std::cout << "---------------------------------------------\n";
     }
-    std::cout << "---------------------------------------------\n";
 
     std::cout << "Enter Index: ";
     getline(std::cin, str);
     if (std::cin.eof())
         exit(1);
 
-    if (check_num(str)) {
+    if (check_num(str) || str == "")
+    {
         std::cout << "--- Index must be a number ---" << std::endl;
         return;
     }
 
-    j = atoi(str.c_str());
-    if (j < 0 || j >= i) {
+    int idx = atoi(str.c_str());
+
+    if (idx < 0 || idx >= count)
+    {
         std::cout << "--- Invalid index ---" << std::endl;
         return;
     }
 
     std::cout << "--- CONTACT DETAILS ---\n";
-    std::cout << "First name: " << arr[j].getfirstname() << std::endl;
-    std::cout << "Last name: " << arr[j].getlastname() << std::endl;
-    std::cout << "Nickname: " << arr[j].getnickname() << std::endl;
-    std::cout << "Phone number: " << arr[j].getnb() << std::endl;
-    std::cout << "Darkest secret: " << arr[j].getsecret() << std::endl;
+    std::cout << "First name: "    << arr[idx].getfirstname() << std::endl;
+    std::cout << "Last name: "     << arr[idx].getlastname()  << std::endl;
+    std::cout << "Nickname: "      << arr[idx].getnickname()  << std::endl;
+    std::cout << "Phone number: "  << arr[idx].getnb()        << std::endl;
+    std::cout << "Darkest secret: "<< arr[idx].getsecret()    << std::endl;
 }
+
 
 void phonebook::addcontact()
 {
-    std::string str = "";    
-    int tmp = 0;
-    
-    if(this->i >= 8)
-    {
-        tmp = i;
-        i = i % 8;
-    }
-    while(1)
+    std::string str;
+
+    int index = i % 8;
+    while (true)
     {
         std::cout << "Enter first name : ";
-        getline(std::cin,str);
+        getline(std::cin, str);
         if (std::cin.eof())
             exit(1);
-        if(str != "")
+        if (str != "")
         {
-            arr[i].setfirstname(str);
-            break;
-        }
-        std::cout << "--- Empty line ---" << std::endl; 
-    }
-
-    while(1)
-    {
-        std::cout << "Enter last name : ";
-        getline(std::cin,str);
-        if (std::cin.eof())
-            exit(1);
-        if(str != "")
-        {
-            arr[i].setlastname(str);
-            break;
-        }
-        std::cout << "--- Empty line ---" << std::endl;   
-    }
-
-    while(1)
-    {
-        std::cout << "Enter nickname : ";
-        getline(std::cin,str);
-        if (std::cin.eof())
-            exit(1);
-        if(str != "")
-        {
-            arr[i].setnickname(str);
-            break;
-        }
-        std::cout << "--- Empty line ---" << std::endl;    
-    }
-
-    while(1)
-    {
-        std::cout << "Enter phone number : ";
-        getline(std::cin,str);
-        if (std::cin.eof())
-            exit(1);
-        if(arr[i].check_nb(str) == 0)
-        {
-            std::cout << "--- Invalide Phone Number ---" << std::endl;    
-            continue;
-        } 
-        if(str != "")
-        {
-            arr[i].setnb(str);
+            arr[index].setfirstname(str);
             break;
         }
         std::cout << "--- Empty line ---" << std::endl;
     }
 
-    while(1)
+    while (true)
     {
-        std::cout << "Enter darkest secret : ";
-        getline(std::cin,str);
+        std::cout << "Enter last name : ";
+        getline(std::cin, str);
         if (std::cin.eof())
             exit(1);
-        if(str != "")
+        if (str != "")
         {
-            arr[i].setsecret(str);
+            arr[index].setlastname(str);
             break;
         }
-        std::cout << "--- Empty line ---" << std::endl;   
+        std::cout << "--- Empty line ---" << std::endl;
     }
-    if(tmp != 0)
+
+    while (true)
     {
-        i = tmp;
+        std::cout << "Enter nickname : ";
+        getline(std::cin, str);
+        if (std::cin.eof())
+            exit(1);
+        if (str != "")
+        {
+            arr[index].setnickname(str);
+            break;
+        }
+        std::cout << "--- Empty line ---" << std::endl;
     }
-    std::cout << "--- Contact Added Successfully ---" << std::endl;   
-    i++;    
+
+    while (true)
+    {
+        std::cout << "Enter phone number : ";
+        getline(std::cin, str);
+        if (std::cin.eof())
+            exit(1);
+
+        if (arr[index].check_nb(str) == 0)
+        {
+            std::cout << "--- Invalid Phone Number ---" << std::endl;
+            continue;
+        }
+
+        if (str != "")
+        {
+            arr[index].setnb(str);
+            break;
+        }
+        std::cout << "--- Empty line ---" << std::endl;
+    }
+
+    while (true)
+    {
+        std::cout << "Enter darkest secret : ";
+        getline(std::cin, str);
+        if (std::cin.eof())
+            exit(1);
+        if (str != "")
+        {
+            arr[index].setsecret(str);
+            break;
+        }
+        std::cout << "--- Empty line ---" << std::endl;
+    }
+
+    std::cout << "--- Contact Added Successfully ---" << std::endl;
+
+    i++;
 }
