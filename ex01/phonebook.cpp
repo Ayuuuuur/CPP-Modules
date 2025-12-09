@@ -6,10 +6,10 @@ int check_num(std::string str)
     while(str[i])
     {
         if(str[i] < '0' || str[i] > '9')
-            return(1);
+            return(0);
         i++;
     }
-    return(0);
+    return(1);
 }
 
 std::string trunc10(const std::string &s)
@@ -23,6 +23,8 @@ void phonebook::searchcontact()
 {
     std::string str;
     int count;
+    int j = 0;
+    int idx;
 
     if (i < 8)
         count = i;
@@ -40,7 +42,7 @@ void phonebook::searchcontact()
               << "|" << std::setw(10) << "Nickname" << "|\n";
     std::cout << "---------------------------------------------\n";
 
-    for (int j = 0; j < count; j++)
+    while (j < count)
     {
         std::cout << "|" << std::setw(10) << j
                   << "|" << std::setw(10) << trunc10(arr[j].getfirstname())
@@ -48,21 +50,19 @@ void phonebook::searchcontact()
                   << "|" << std::setw(10) << trunc10(arr[j].getnickname())
                   << "|\n";
         std::cout << "---------------------------------------------\n";
+        j++;
     }
 
     std::cout << "Enter Index: ";
     getline(std::cin, str);
     if (std::cin.eof())
         exit(1);
-
-    if (check_num(str) || str == "")
+    if (!check_num(str) || str == "")
     {
         std::cout << "--- Index must be a number ---" << std::endl;
         return;
     }
-
-    int idx = atoi(str.c_str());
-
+    idx = atoi(str.c_str());
     if (idx < 0 || idx >= count)
     {
         std::cout << "--- Invalid index ---" << std::endl;
