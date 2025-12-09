@@ -3,6 +3,11 @@
 ## Description
 **CPP00** is the first C++ project in the 42 curriculum. The goal of this project is to introduce you to:
 
+- Namespaces
+- classes
+- member functions
+- stdio streams
+- initialization lists
 - C++ syntax and compilation
 - Basic input/output using `std::cin` and `std::cout`
 - Using `std::string` and other standard library components
