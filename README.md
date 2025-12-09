@@ -1,4 +1,4 @@
-# CPP00 - Piscine C++: First Steps in C++
+# CPP00 -C++: First Steps in C++
 
 ## Description
 **CPP00** is the first C++ project in the 42 curriculum. The goal of this project is to introduce you to:
