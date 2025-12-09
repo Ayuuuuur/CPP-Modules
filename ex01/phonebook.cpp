@@ -83,6 +83,7 @@ void phonebook::addcontact()
     std::string str;
 
     int index = i % 8;
+    
     while (true)
     {
         std::cout << "Enter first name : ";

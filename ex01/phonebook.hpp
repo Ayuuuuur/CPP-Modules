@@ -9,6 +9,7 @@ class phonebook{
     private:
         contact arr[8];
         int i = 0;
+        
     public:
         void addcontact();
         void searchcontact();

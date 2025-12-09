@@ -35,5 +35,5 @@ int main(int ac, char **av)
         std::cout << " ";
         i++;
     }
-    return ;
+    return 0;
 }
