@@ -1,21 +1,23 @@
-NAME = Harl 
+NAME = harlFilter
 CC = c++
-CFLAGS = -Wall -Wextra -Werror -std=c++98 #-g -fsanitize=address
+CFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC := 	main.cpp Harl.cpp
-
+SRC = main.cpp Harl.cpp
 OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	@$(CC) $(CFLAGS)  $(OBJ) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+
+%.o: %.cpp
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	@rm -f $(OBJ)
+	rm -f $(OBJ)
 
 fclean: clean
-	@rm -f $(NAME)
+	rm -f $(NAME)
 
 re: fclean all
 

@@ -29,6 +29,7 @@ void manipulate_file(std::ifstream &infile, std::ofstream &outfile, std::string 
             outfile << "\n";
     }
 }
+
 int main(int ac, char **av)
 {
     if(ac != 4)

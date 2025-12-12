@@ -5,7 +5,7 @@ void Zombie::announce(void){
 }
 
 Zombie::Zombie(std::string zombie_name) {
-    this->name = zombie_name;
+    name = zombie_name;
     std::cout << "Zombie " << name << " created." << std::endl;
 }
 
