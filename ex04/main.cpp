@@ -6,7 +6,7 @@ void manipulate_file(std::ifstream &infile, std::ofstream &outfile, std::string 
     std::string line;
     std::string res;
     size_t pos;
-    size_t found;
+    ssize_t found;
 
     while (std::getline(infile, line))
     {
@@ -15,7 +15,7 @@ void manipulate_file(std::ifstream &infile, std::ofstream &outfile, std::string 
         while (1)
         {
             found = line.find(s1, pos);
-            if (found == std::string::npos)
+            if (found == -1)
             {
                 res += line.substr(pos);
                 break;
@@ -33,7 +33,7 @@ void manipulate_file(std::ifstream &infile, std::ofstream &outfile, std::string 
 int main(int ac, char **av)
 {
     if(ac != 4)
-        return (std::cout << "Error : Wrong nb of arguments !!" <<std::endl , 0);
+        return (std::cerr << "Error : Wrong nb of arguments !!" <<std::endl , 0);
 
     std::string file = av[1];
     std::string s1 = av[2];
@@ -42,18 +42,18 @@ int main(int ac, char **av)
 
     if (s1.empty())
     {
-        std::cerr << "Error: s1 cannot be empty.\n";
+        std::cerr << "Error: argument cannot be empty.\n";
         return 1;
     }
 
-    std::ifstream infile(file.c_str()); //read
+    std::ifstream infile(file.c_str());
     if (!infile)
     {
         std::cerr << "Error: cannot open input file.\n";
         return 1;
     }
 
-    std::ofstream outfile(file_replace.c_str()); //write
+    std::ofstream outfile(file_replace.c_str());
     if (!outfile)
     {
         std::cerr << "Error: cannot create output file.\n";
