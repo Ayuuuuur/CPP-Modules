@@ -8,10 +8,11 @@ class Fixed
 	private :
 		int fixedPoint;
 		static const int nBits = 8;
+		
 	public :
 		Fixed();
 		Fixed(const Fixed &obj);
-		Fixed &operator=(const Fixed &other);
+		Fixed &operator=(const Fixed &obj);
 		~Fixed();
 
 		int getRawBits(void) const;

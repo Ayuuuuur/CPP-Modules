@@ -23,7 +23,6 @@ Fixed::~Fixed()
 	std::cout << "Destructor called" << std::endl;
 }
 
-// Member functions
 
 int Fixed::getRawBits( void ) const
 {
@@ -31,7 +30,7 @@ int Fixed::getRawBits( void ) const
 	return (this->fixedPoint);
 }
 
-void Fixed::setRawBits( int const raw )
+void Fixed::setRawBits(int const raw)
 {
 	std::cout << "setRawBits member function called" << std::endl;
 	this->fixedPoint = raw;
