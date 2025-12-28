@@ -37,7 +37,7 @@ float Fixed::toFloat() const
 
 int Fixed::toInt() const
 {
-	return (fixedPoint >> nBits);
+	return (fixedPoint / (1 << nBits));
 }
 
 int Fixed::getRawBits() const
@@ -84,6 +84,7 @@ bool Fixed::operator!=(const Fixed &obj) const
 	return (this->toFloat() != obj.toFloat());
 }
 
+
 Fixed &Fixed::operator++()
 {
 	fixedPoint++;
@@ -98,14 +99,14 @@ Fixed &Fixed::operator--()
 
 Fixed Fixed::operator++(int)
 {
-	Fixed tmp(*this); //coppy construc
+	Fixed tmp(*this);
 	fixedPoint++;
 	return (tmp);
 }
 
 Fixed Fixed::operator--(int)
 {
-	Fixed tmp(*this); //coppy construc
+	Fixed tmp(*this);
 	fixedPoint--;
 	return (tmp);
 }
@@ -158,8 +159,8 @@ const Fixed &Fixed::max(const Fixed &o1, const Fixed &o2)
 }
 
 // print operator 
-std::ostream& operator<<(std::ostream& os, const Fixed& rhs)
+std::ostream& operator<<(std::ostream& os, const Fixed& obj)
 {
-	os << rhs.toFloat();
+	os << obj.toFloat();
 	return (os);
 }

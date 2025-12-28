@@ -11,12 +11,13 @@ class Fixed
 		static const int nBits = 8;
 	public :
 		Fixed();
-		Fixed(const Fixed &obj);
 		Fixed(const int nb);
 		Fixed(const float fl);
-		~Fixed();
-
+		Fixed(const Fixed &obj);
 		Fixed &operator=(const Fixed &obj);
+		~Fixed();
+		
+
 
 		Fixed &operator++();
 		Fixed &operator--();
@@ -48,6 +49,6 @@ class Fixed
 		void setRawBits( int const raw );
 };
 
-std::ostream& operator<<(std::ostream& os, const Fixed& rhs);
+std::ostream& operator<<(std::ostream& os, const Fixed& obj);
 
 # endif

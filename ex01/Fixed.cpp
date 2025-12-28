@@ -60,8 +60,8 @@ void Fixed::setRawBits( int const raw )
 	this->fixedPoint = raw;
 }
 
-std::ostream& operator<<(std::ostream& os, const Fixed& rhs)
+std::ostream& operator<<(std::ostream& os, const Fixed& obj)
 {
-	os << rhs.toFloat();
+	os << obj.toFloat();
 	return (os);
 }
