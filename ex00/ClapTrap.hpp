@@ -5,11 +5,12 @@
 class ClapTrap{
     private:
         std::string name;
-        int hit_points;
-        int energy_points;
-        int attack_damage;
+        unsigned int hit_points;
+        unsigned int energy_points;
+        unsigned int attack_damage;
     public:
         ClapTrap();
+        ClapTrap(std::string name);
         ClapTrap(const ClapTrap &obj);
         ClapTrap &operator=(const ClapTrap &obj);
         ~ClapTrap();
