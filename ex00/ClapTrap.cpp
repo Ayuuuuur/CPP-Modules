@@ -1,14 +1,13 @@
 #include "ClapTrap.hpp"
 
-ClapTrap::ClapTrap():hit_points(10),energy_points(10),attack_damage(0)
+ClapTrap::ClapTrap():name("ClapTrap"),hit_points(10),energy_points(10), attack_damage(0)
 {
     std::cout << "Constructor called" << std::endl;
 }
 
-ClapTrap::ClapTrap(std::string name)
+ClapTrap::ClapTrap(std::string name):name(name),hit_points(10),energy_points(10), attack_damage(0)
 {
     std::cout << "Constructor parameterized called" << std::endl;
-    this->name = name;
 }
 
 ClapTrap::~ClapTrap()
@@ -34,6 +33,37 @@ ClapTrap& ClapTrap::operator=(const ClapTrap &obj)
 
 void ClapTrap::attack(const std::string &target)
 {
-    if(hit_points == 0 || attack_damage == 0)
-        std::cout << "ClapTrap" << name << "can't attack" std::endl;
+    if(hit_points == 0 || energy_points == 0)
+        std::cout << "ClapTrap " << name << " can't attack" << std::endl;
+    else
+    {
+        std::cout << "ClapTrap " << name << " attacks " << target << ", causing " << attack_damage << " points of damage!" << std::endl;
+        energy_points--;
+    }
+}
+
+void ClapTrap::takeDamage(unsigned int amount)
+{
+    if(hit_points == 0 || energy_points == 0)
+        std::cout << "ClapTrap " << name << " can't attack" << std::endl;
+    else
+    {
+        std::cout << "ClapTrap " << name << " take " << amount << " of damage " << std::endl;
+        if(amount > hit_points)
+            hit_points = 0;
+        else
+            hit_points -= amount;
+    }
+}
+
+void ClapTrap::beRepaired(unsigned int amount)
+{
+    if(hit_points == 0 || energy_points == 0)
+        std::cout << "ClapTrap " << name << " can't attack" << std::endl;
+    else
+    {
+        std::cout << "ClapTrap " << name << " repaires itself with " << amount << " of energy points" << std::endl;
+        hit_points += amount;
+        energy_points--;
+    }
 }
