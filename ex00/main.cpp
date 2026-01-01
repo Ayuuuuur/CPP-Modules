@@ -2,18 +2,18 @@
 
 int main( void )
 {
-    ClapTrap Clap("REYNA");
+    ClapTrap B("-B-");
     ClapTrap A;
 
     std::cout << std::endl;
 
     for (int i = 0; i < 10; i++)
     {
-        Clap.takeDamage(1);
-        Clap.beRepaired(1);
+        B.takeDamage(1);
+        B.beRepaired(1);
     }
-    A.attack("B");
-    Clap.attack("A");
+    A.attack("-B-");
+    B.attack("-A-");
     std::cout << std::endl;
 
     return 0;

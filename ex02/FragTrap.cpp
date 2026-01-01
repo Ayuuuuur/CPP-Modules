@@ -3,7 +3,7 @@
 FragTrap::FragTrap()
 {
     std::cout << "FragTrap constructor called" << std::endl;
-    name = "FragTrap";
+    name = "-FragTrap-";
     hit_points = 100;
     energy_points = 50;
     attack_damage = 50;

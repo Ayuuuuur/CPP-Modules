@@ -3,7 +3,7 @@
 ScavTrap::ScavTrap()
 {
     std::cout << "ScavTrap constructor called" << std::endl;
-    name = "ScavTrap";
+    name = "-ScavTrap-";
     hit_points = 100;
     energy_points = 50;
     attack_damage = 50;

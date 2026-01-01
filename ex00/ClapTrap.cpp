@@ -1,29 +1,29 @@
 #include "ClapTrap.hpp"
 
-ClapTrap::ClapTrap():name("ClapTrap"),hit_points(10),energy_points(10), attack_damage(0)
+ClapTrap::ClapTrap():name("-ClapTrap-"),hit_points(10),energy_points(10), attack_damage(0)
 {
-    std::cout << "Constructor called" << std::endl;
+    std::cout << "Claptrap Constructor called" << std::endl;
 }
 
 ClapTrap::ClapTrap(std::string name):name(name),hit_points(10),energy_points(10), attack_damage(0)
 {
-    std::cout << "Constructor parameterized called" << std::endl;
+    std::cout << "Claptrap Constructor parameterized called" << std::endl;
 }
 
 ClapTrap::~ClapTrap()
 {
-    std::cout << "Destructor called" << std::endl;
+    std::cout << "Claptrap Destructor called" << std::endl;
 }
 
 ClapTrap::ClapTrap(const ClapTrap &obj)
 {
-    std::cout << "Copy Constructor called" << std::endl;
+    std::cout << "Claptrap Copy Constructor called" << std::endl;
     *this = obj;
 }
 
 ClapTrap& ClapTrap::operator=(const ClapTrap &obj)
 {
-    std::cout << "Copy Constructor called" << std::endl;
+    std::cout << "Claptrap Copy assignement called" << std::endl;
     this->name = obj.name;
     this->hit_points = obj.hit_points;
     this->energy_points = obj.energy_points;

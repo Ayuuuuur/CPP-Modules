@@ -5,7 +5,7 @@ int main( void )
     ScavTrap B;
 
     std::cout << std::endl;
-    B.attack("*A*");
+    B.attack("-A-");
     B.takeDamage(99);
     B.beRepaired(1);
     B.takeDamage(2);

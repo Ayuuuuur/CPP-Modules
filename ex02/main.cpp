@@ -3,21 +3,21 @@
 
 int main( void )
 {
-    ScavTrap B("*B*");
+    ScavTrap B("-B-");
 
     std::cout << std::endl;
-    B.attack("*A*");
+    B.attack("-A-");
     B.takeDamage(99);
     B.beRepaired(1);
     B.takeDamage(2);
-    B.beRepaired(1337);
+    B.beRepaired(1000);
     B.guardGate();
     std::cout << std::endl;
 
-    FragTrap C("*C*");
+    FragTrap C("-C-");
 
     std::cout << std::endl;
-    C.attack("*A*");
+    C.attack("-A-");
     C.takeDamage(99);
     C.beRepaired(1);
     C.takeDamage(2);
