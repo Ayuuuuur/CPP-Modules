@@ -6,10 +6,11 @@ int main( void )
 
     std::cout << std::endl;
     B.attack("-A-");
-    B.takeDamage(99);
+    B.takeDamage(80);
     B.beRepaired(1);
-    B.takeDamage(2);
-    B.beRepaired(1337);
+    B.takeDamage(20);
+    B.beRepaired(1000);
+    B.beRepaired(1000);
     B.guardGate();
     std::cout << std::endl;
 

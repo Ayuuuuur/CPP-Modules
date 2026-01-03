@@ -45,7 +45,7 @@ void ClapTrap::attack(const std::string &target)
 void ClapTrap::takeDamage(unsigned int amount)
 {
     if(hit_points == 0 || energy_points == 0)
-        std::cout << "ClapTrap " << name << " can't attack" << std::endl;
+        std::cout << "ClapTrap " << name << " has no more hit point, he is died " << std::endl;
     else
     {
         std::cout << "ClapTrap " << name << " take " << amount << " of damage " << std::endl;
@@ -59,7 +59,7 @@ void ClapTrap::takeDamage(unsigned int amount)
 void ClapTrap::beRepaired(unsigned int amount)
 {
     if(hit_points == 0 || energy_points == 0)
-        std::cout << "ClapTrap " << name << " can't attack" << std::endl;
+        std::cout << "ClapTrap " << name << " can't repaires itself ,no energy point last" << std::endl;
     else
     {
         std::cout << "ClapTrap " << name << " repaires itself with " << amount << " of energy points" << std::endl;

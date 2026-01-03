@@ -3,17 +3,18 @@
 int main( void )
 {
     ClapTrap B("-B-");
-    ClapTrap A;
+    ClapTrap Clap;
 
     std::cout << std::endl;
-
-    for (int i = 0; i < 10; i++)
+    int i = 0;
+    while(i < 10)
     {
         B.takeDamage(1);
         B.beRepaired(1);
+        i++;
     }
-    A.attack("-B-");
     B.attack("-A-");
+    Clap.attack("-B-");
     std::cout << std::endl;
 
     return 0;

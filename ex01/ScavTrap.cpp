@@ -39,6 +39,7 @@ ScavTrap::~ScavTrap()
 {
     std::cout << "ScavTrap destrucotr called" << std::endl;
 }
+
 void ScavTrap::attack(const std::string &target)
 {
     if(hit_points == 0 || energy_points == 0)

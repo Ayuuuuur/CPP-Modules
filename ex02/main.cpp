@@ -17,11 +17,11 @@ int main( void )
     FragTrap C("-C-");
 
     std::cout << std::endl;
-    C.attack("-A-");
+    C.attack("-D-");
     C.takeDamage(99);
     C.beRepaired(1);
     C.takeDamage(2);
-    C.beRepaired(1337);
+    C.beRepaired(1000);
     C.highFivesGuys();
     std::cout << std::endl;
 
