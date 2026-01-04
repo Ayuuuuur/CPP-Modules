@@ -16,7 +16,14 @@ Dog::Dog(const Dog &obj): Animal(obj)
 Dog &Dog::operator=(const Dog &obj)
 {
     std::cout << "Dog Copy Assignement operator called" << std::endl;
-    this->type = obj.type;
+    if (this != &obj)
+    {
+        delete this->brain;
+        this->brain = new Brain();
+        for (int i = 0; i < 100; i++)
+            this->brain->ideas[i] = obj.brain->ideas[i];
+        this->type = obj.type;
+    }
     return (*this);
 }
 
