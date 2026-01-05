@@ -64,11 +64,11 @@ Character &Character::operator=(const Character &obj)
 
 Character::~Character()
 {
-    // for(int i = 0; i < 4;i++)
-    // {
-    //     if(this->save[i])
-    //         delete this->save[i];
-    // }
+    for(int i = 0; i < 4;i++)
+    {
+        if(this->inventory[i])
+            delete this->inventory[i];
+    }
 }
 
 std::string const &Character::getName() const
