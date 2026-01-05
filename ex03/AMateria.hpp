@@ -2,6 +2,7 @@
 #define AMateria_HPP
 #include <iostream>
 #include "ICharacter.hpp"
+class ICharacter; 
 
 class AMateria
 {
@@ -12,7 +13,7 @@ class AMateria
         AMateria(std::string const & type);
         AMateria(const AMateria &obj);
         AMateria &operator=(const AMateria &obj);
-        ~AMateria();
+        virtual ~AMateria();
 
 
         std::string const & getType() const; //Returns the materia type

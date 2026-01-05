@@ -11,7 +11,7 @@ class MateriaSource : public IMateriaSource
         MateriaSource();
         MateriaSource(const MateriaSource &obj);
         MateriaSource &operator=(const MateriaSource &obj);
-        ~MateriaSource() {}
+        ~MateriaSource();
 
         void learnMateria(AMateria *m);
         AMateria* createMateria(std::string const & type);

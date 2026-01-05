@@ -6,7 +6,7 @@ Character::Character()
     for (int i = 0; i < 4; i++)
     {
         this->inventory[i] = NULL;
-        this->save[i] = NULL;
+        // this->save[i] = NULL;
     }
 }
 
@@ -16,7 +16,7 @@ Character::Character(std::string const &name)
     for (int i = 0; i < 4; i++)
     {
         this->inventory[i] = NULL;
-        this->save[i] = NULL;
+        // this->save[i] = NULL;
     }
 }
 
@@ -28,12 +28,12 @@ Character::Character(const Character &obj)
         if(obj.inventory[i])
         {
             this->inventory[i] = obj.inventory[i]->clone();
-            this->save[i] = obj.inventory[i];
+            // this->save[i] = obj.inventory[i];
         }
         else //added line
         {
             this->inventory[i] = NULL; 
-            this->save[i] = NULL;
+            // this->save[i] = NULL;
         }
     }
 }
@@ -42,23 +42,21 @@ Character &Character::operator=(const Character &obj)
 {
     if(this != &obj)
     {
-        for(int i = 0; i < 4;i++)
+        // Delete old materias in inventory
+        for(int i = 0; i < 4; i++)
         {
-            if(this->save[i])
-                delete this->save[i];
+            if(this->inventory[i])
+                delete this->inventory[i];
+            this->inventory[i] = NULL;
         }
-        for (int i = 0; i < 4;i++)
+        
+        // Deep copy new materias
+        for (int i = 0; i < 4; i++)
         {
             if(obj.inventory[i])
-            {
                 this->inventory[i] = obj.inventory[i]->clone();
-                this->save[i] = obj.inventory[i];
-            }
             else
-            {
                 this->inventory[i] = NULL;
-                this->save[i] = NULL; 
-            }
         }
     }
     return (*this);
@@ -66,11 +64,11 @@ Character &Character::operator=(const Character &obj)
 
 Character::~Character()
 {
-    for(int i = 0; i < 4;i++)
-    {
-        if(this->save[i])
-            delete this->save[i];
-    }
+    // for(int i = 0; i < 4;i++)
+    // {
+    //     if(this->save[i])
+    //         delete this->save[i];
+    // }
 }
 
 std::string const &Character::getName() const
@@ -87,7 +85,7 @@ void Character::equip(AMateria *m)
         else if(this->inventory[i] == NULL)
         {
             this->inventory[i] = m;
-            this->save[i] = m;
+            // this->save[i] = m;
             return;
         }
     }
@@ -98,7 +96,7 @@ void Character::unequip(int idx)
         this->inventory[idx]= NULL;
 }
 
-void Character::use(int idx,Character &target)
+void Character::use(int idx,ICharacter &target)
 {
     if(idx >= 0&& idx < 4 && this->inventory[idx])
         this->inventory[idx]->use(target);

@@ -46,15 +46,16 @@ MateriaSource::~MateriaSource()
 
 void MateriaSource::learnMateria(AMateria *m)
 {
-    for (int i = 0; i < 4 ; i++)
+    if (!m)
+        return;
+    
+    for (int i = 0; i < 4; i++)
     {
-        if(this->materia[i] == m)
+        if (this->materia[i] == NULL)
+        {
+            this->materia[i] = m->clone();  // Clone the template!
             return;
-        else if(this->materia[i] == NULL)
-        { 
-            this->materia[i] = m;
-            return;
-        } 
+        }
     }
 }
 
