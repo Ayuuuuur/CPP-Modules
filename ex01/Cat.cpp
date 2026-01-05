@@ -7,9 +7,10 @@ Cat::Cat()
     brain = new Brain();
 }
 
-Cat::Cat(const Cat &obj)
+Cat::Cat(const Cat &obj): Animal(obj)
 {
     std::cout << "Cat Copy Constructor called" << std::endl;
+     this->brain = NULL; 
     *this = obj;
 }
 

@@ -9,8 +9,7 @@ class Brain
         Brain();
         Brain(const Brain &obj);
         Brain &operator=(const Brain &obj);
-        virtual ~Brain();
-
+        ~Brain();
 };
 
 

@@ -10,6 +10,7 @@ Dog::Dog()
 Dog::Dog(const Dog &obj): Animal(obj)
 {
     std::cout << "Dog Copy Constructor called" << std::endl;
+     this->brain = NULL; 
     *this = obj;
 }
 
