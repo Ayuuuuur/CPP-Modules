@@ -5,7 +5,7 @@ int main()
 {
     // const Animal* meta = new Animal();
     // const AAnimal* meta = new AAnimal();  //we cant so this in pure virtual
-    const Animal* dog = new Dog();
+    const AAnimal* dog = new Dog();
     std::cout << std::endl;
     
     std::cout <<"--------------Test Dog--------------" << std::endl;
