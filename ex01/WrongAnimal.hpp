@@ -12,7 +12,7 @@ class WrongAnimal
         WrongAnimal &operator=(const WrongAnimal &obj);
         virtual ~WrongAnimal();
 
-        virtual void makeSound() const;
+        void makeSound() const;
         std::string getType() const;
 };
 
