@@ -1,8 +1,8 @@
 #ifndef AMateria_HPP
 #define AMateria_HPP
 #include <iostream>
-
-class ICharacter; 
+#include "ICharacter.hpp"
+class ICharacter;
 
 class AMateria
 {
