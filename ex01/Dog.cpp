@@ -38,3 +38,8 @@ void Dog::makeSound() const
 {
     std::cout << "Dog : Bark" << std::endl;
 }
+
+Brain* Dog::getBrain() const
+{
+    return brain;
+}

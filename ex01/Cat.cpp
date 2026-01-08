@@ -38,3 +38,8 @@ void Cat::makeSound() const
 {
     std::cout << "Cat : Meaw" << std::endl;
 }
+
+Brain* Cat::getBrain() const
+{
+    return brain;
+}

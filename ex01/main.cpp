@@ -37,7 +37,9 @@ int main()
     std::cout << "dog1 idea[0]: " << dog1.getBrain()->ideas[0] << std::endl;
     std::cout << "dog2 idea[0]: " << dog2.getBrain()->ideas[0] << std::endl;
     
-    if (dog1.getBrain()->ideas[0] != dog2.getBrain()->ideas[0])
+    std::cout << dog1.getBrain() <<std::endl;
+    std::cout << dog2.getBrain() <<std::endl;
+    if (dog1.getBrain() != dog2.getBrain())
         std::cout << "DEEP COPY!" << std::endl;
     else
         std::cout << "SHALLOW COPY!" << std::endl;
