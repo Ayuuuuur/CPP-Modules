@@ -10,7 +10,7 @@ class Character: public ICharacter
         std::string name;
         AMateria *inventory[4];
         AMateria *save[100];
-        
+        int len;
     public:
         Character();
         Character(std::string const & name);

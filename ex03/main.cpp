@@ -27,7 +27,8 @@ int main()
     
     std::cout << "Alice attacks Bob:" << std::endl;
     player1->use(0, *player2);  // Ice attack
-    player1->use(1, *player2);  // Cure
+    player1->use(1, *player2);  // Cure heal
+    player1->unequip(0);
     std::cout << "-------------------------------" << std::endl; 
     
     delete player1;

@@ -1,105 +1,105 @@
 #include "Character.hpp"
 
-Character::Character()
+Character::Character() : name("default"), len(0) 
 {
-    this->name = "Character";
+    for (int i = 0; i < 4; i++) 
+        inventory[i] = NULL;
+    for (int i = 0; i < 100; i++) 
+        save[i] = NULL;
+}
+
+Character::Character(std::string const & name) : name(name), len(0) 
+{
+    for (int i = 0; i < 4; i++)
+        inventory[i] = NULL;
+    for (int i = 0; i < 100; i++)
+        save[i] = NULL;
+}
+
+Character::Character(Character const & src) : name(src.name), len(0) 
+{
+    for (int i = 0; i < 100; i++) 
+        save[i] = NULL;
     for (int i = 0; i < 4; i++)
     {
-        this->inventory[i] = NULL;
-        this->save[i] = NULL;
+        if (src.inventory[i])
+            this->inventory[i] = src.inventory[i]->clone();
+        else
+            this->inventory[i] = NULL;
     }
 }
 
-Character::Character(std::string const &name)
-{
-    this->name = name;
-    for (int i = 0; i < 4; i++)
-    {
-        this->inventory[i] = NULL;
-        this->save[i] = NULL;
-    }
-}
 
-Character::Character(const Character &obj)
+Character& Character::operator=(Character const & obj) 
 {
-    this->name = obj.name;
-    for(int i = 0; i < 4; i++)
+    if (this != &obj)
     {
-        if(obj.inventory[i])
+        this->name = obj.name;
+        for (int i = 0; i < 4; i++) 
         {
-            this->inventory[i] = obj.inventory[i]->clone();
-            this->save[i] = obj.inventory[i];
-        }
-        else //added line
-        {
-            this->inventory[i] = NULL; 
-            this->save[i] = NULL;
-        }
-    }
-}
-
-Character &Character::operator=(const Character &obj)
-{
-    if(this != &obj)
-    {
-        for(int i = 0; i < 4; i++)
-        {
-            if(this->inventory[i])
+            if (this->inventory[i])
                 delete this->inventory[i];
             this->inventory[i] = NULL;
         }
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < 4; i++) 
         {
-            if(obj.inventory[i])
+            if (obj.inventory[i])
                 this->inventory[i] = obj.inventory[i]->clone();
-            else
-                this->inventory[i] = NULL;
         }
     }
-    return (*this);
+    return *this;
 }
+ICharacter::~ICharacter(){}
 
-Character::~Character()
+Character::~Character() 
 {
-    for(int i = 0; i < 4;i++)
+    for (int i = 0; i < 4; i++) 
     {
-        if(this->inventory[i])
+        if (this->inventory[i])
             delete this->inventory[i];
     }
-}
-
-std::string const &Character::getName() const
-{
-    return (this->name);
-}
-
-void Character::equip(AMateria *m)
-{
-    for (int i = 0; i < 4;i++)
+    for (int i = 0; i < len; i++)
     {
-        if(this->inventory[i] == m)
-            return;
-        else if(this->inventory[i] == NULL)
+        if (this->save[i])
+            delete this->save[i];
+    }
+}
+
+std::string const &Character::getName() const 
+{
+    return this->name;
+}
+
+void Character::equip(AMateria* m)
+{
+    if (!m)
+        return;
+    for (int i = 0; i < 4; i++)
+    {
+        if (this->inventory[i] == NULL)
         {
             this->inventory[i] = m;
-            this->save[i] = m;
             return;
         }
     }
 }
 
-// memory leak detected 
 void Character::unequip(int idx)
 {
-    if(idx >= 0 && idx < 4 && this->inventory[idx])
+    if (idx < 0 || idx >= 4 || !this->inventory[idx])
+        return;
+    if (len < 100)
     {
-        delete this->save[idx];
-        this->inventory[idx]= NULL;
+        save[len] = inventory[idx];
+        len++;
     }
+    this->inventory[idx] = NULL;
 }
 
-void Character::use(int idx,ICharacter &target)
+void Character::use(int idx, ICharacter& target) 
 {
-    if(idx >= 0&& idx < 4 && this->inventory[idx])
+    if (idx >= 0 && idx < 4 && this->inventory[idx]) 
+    {
         this->inventory[idx]->use(target);
+    }
 }

@@ -1,6 +1,5 @@
 #include "Cat.hpp"
 #include "Dog.hpp"
-#include "WrongCat.hpp"
 int main()
 {
     // const AAnimal* meta = new AAnimal();  //we cant so this in pure virtual

@@ -34,6 +34,7 @@ MateriaSource &MateriaSource::operator=(const MateriaSource &obj)
     return (*this);
 }
 
+IMateriaSource::~IMateriaSource(){}
 
 MateriaSource::~MateriaSource()
 {
