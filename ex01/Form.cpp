@@ -13,7 +13,7 @@ Form::Form(std::string name, int signG, int execG):name(name),signGrade(signG),e
     sign = false;
 }
 
-Form::Form(const Form &obj): name(obj.name)
+Form::Form(const Form &obj): name(obj.name),sign(false),signGrade(obj.signGrade), execGarde(obj.execGarde)
 {
     *this = obj;
 }
@@ -45,7 +45,10 @@ int Form::getExecGarde() const
 
 void Form::beSigned(Bureaucrat &obj)
 {
-    if(obj.getGrade <= )
+    if(obj.getGrade() <= getSignGrade())
+        sign = true;
+    else
+        throw Form::GradeTooLowException();
 }
 
 const char *Form::GradeTooHighException::what() const throw()
@@ -60,6 +63,6 @@ const char *Form::GradeTooLowException::what() const throw()
 
 std::ostream &operator<<(std::ostream &os, const Form &obj)
 {
-    os << obj.getName() << ", Form grade " << obj.getGrade();
+    os << obj.getName() << ", Form grade " << obj.getSignGrade();
     return os;
 }

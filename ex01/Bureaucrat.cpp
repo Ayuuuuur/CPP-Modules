@@ -56,6 +56,20 @@ const char *Bureaucrat::GradeTooLowException::what() const throw()
     return ("the grade is low");
 }
 
+void Bureaucrat::signForm(Form &obj)
+{
+    try
+    {
+        obj.beSigned(*this);
+        if(obj.getSign())
+            std::cout << name << " signed " << obj.getName() << std::endl; 
+    }
+    catch(std::exception &e)
+    {
+        std::cout << name << " couldn't sign " << obj.getName() << " because " << e.what() << "." << std::endl;
+    }
+}
+
 std::ostream &operator<<(std::ostream &os, const Bureaucrat &obj)
 {
     os << obj.getName() << ", bureaucrat grade " << obj.getGrade();

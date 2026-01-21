@@ -14,7 +14,7 @@ class Form{
     public:
         Form();
         Form(std::string name, int signG, int execG);
-        Form::Form(const Form &obj);
+        Form(const Form &obj);
         Form &operator=(const Form &obj);
         ~Form();
 

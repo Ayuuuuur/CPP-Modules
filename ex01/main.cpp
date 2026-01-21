@@ -1,33 +1,16 @@
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 int main()
 {   
-    try {
-        Bureaucrat Burea("Burea", 1);
-        std::cout << Burea << std::endl;
-        Burea.incrementGrade();
-    }
-    catch (std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
-    std::cout << std::endl;
-    try {
-        Bureaucrat Burea1("Burea1", 150);
-        std::cout << Burea1 << std::endl;
-        
-        Bureaucrat Burea2("Burea2", 2);
-        std::cout << Burea2 << std::endl;
-		std::cout << std::endl;
-
-        Burea2 = Burea1;
-        std::cout << Burea2 << std::endl;
-        
-		Burea1.decrementGrade();
-    }
-    catch (std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
-   
+    Form form("MyForm", 2, 2);
+    std::cout << form << std::endl;
+    
+    Bureaucrat Burea("Burea", 2);
+    Burea.decrementGrade();
+    std::cout << Burea << std::endl;
+    Burea.signForm(form);
+    std::cout << form << std::endl;
 
     return 0;
 }
