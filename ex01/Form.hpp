@@ -24,6 +24,7 @@ class Form{
 		int getExecGarde() const;
         void beSigned(Bureaucrat &obj);
 
+
         class GradeTooHighException : public std::exception
         {
             public:
