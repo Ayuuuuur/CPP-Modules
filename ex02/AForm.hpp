@@ -23,6 +23,7 @@ class AForm{
 		int getSignGrade() const;
 		int getExecGarde() const;
         void beSigned(Bureaucrat &obj);
+        
         virtual void execute(Bureaucrat const & executor) const = 0;
 
         class GradeTooHighException : public std::exception

@@ -7,7 +7,7 @@ RobotomyRequestForm::RobotomyRequestForm():AForm("Robot my Request",72,45)
 
 RobotomyRequestForm::~RobotomyRequestForm(){}
 
-RobotomyRequestForm::RobotomyRequestForm(std::string target):AForm("Robot my Request",72,45)
+RobotomyRequestForm::RobotomyRequestForm(std::string target):AForm(target,72,45)
 {
     this->target = target;
 }
@@ -25,7 +25,7 @@ RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &o
 
 void RobotomyRequestForm::execute(Bureaucrat const & obj) const
 {
-    if(!getSign || obj.getGrade() > getExecGarde())
+    if(!getSign() || obj.getGrade() > getExecGarde())
         throw (GradeTooLowException());
     else
     {

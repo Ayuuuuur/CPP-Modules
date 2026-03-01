@@ -7,7 +7,7 @@ ShrubberyCreationForm::ShrubberyCreationForm():AForm("Shrubbery",145,137)
 
 ShrubberyCreationForm::~ShrubberyCreationForm(){}
 
-ShrubberyCreationForm::ShrubberyCreationForm(std::string target):AForm("Shrubbery",145,137)
+ShrubberyCreationForm::ShrubberyCreationForm(std::string target):AForm(target,145,137)
 {
     this->target = target;
 }
@@ -29,7 +29,7 @@ void ShrubberyCreationForm::execute(Bureaucrat const &obj) const
             throw (GradeTooLowException());
         else
         {
-            std::ofstream ofs(target + "_shrubbery");
+            std::ofstream ofs((target + "_shrubbery").c_str());;
             if (ofs.is_open())
             {
                 ofs << "               *\n"

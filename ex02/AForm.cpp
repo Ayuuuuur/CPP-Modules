@@ -63,6 +63,6 @@ const char *AForm::GradeTooLowException::what() const throw()
 
 std::ostream &operator<<(std::ostream &os, const AForm &obj)
 {
-    os << obj.getName() << ", AForm grade " << obj.getSignGrade();
+    os << obj.getName() << " AForm grade " << obj.getSignGrade();
     return os;
 }

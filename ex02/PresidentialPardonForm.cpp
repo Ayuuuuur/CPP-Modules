@@ -7,7 +7,7 @@ PresidentialPardonForm::PresidentialPardonForm():AForm("Presidential Pardon",25,
 
 PresidentialPardonForm::~PresidentialPardonForm(){}
 
-PresidentialPardonForm::PresidentialPardonForm(std::string target):AForm("Presidential Pardon",25,5)
+PresidentialPardonForm::PresidentialPardonForm(std::string target):AForm(target,25,5)
 {
     this->target = target;
 }
@@ -25,8 +25,8 @@ PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPard
 
 void PresidentialPardonForm::execute(Bureaucrat const & obj) const
 {
-    if(!getSign || obj.getGrade() > getExecGarde())
+    if(!getSign() || obj.getGrade() > getExecGarde())
         throw (GradeTooLowException());
     else
-        std::cout << target << "has been pardoned by Zaphod Beeblebrox" << std::endl;
+        std::cout << target << " has been pardoned by Zaphod Beeblebrox " << std::endl;
 }

@@ -9,27 +9,27 @@ int main()
     {
         Bureaucrat Burea("Burea", 3);
         
-        PresidentialPardonForm PPF("PPF");
-        std::cout << PPF << std::endl;
-        Burea.signForm(PPF);
-        std::cout << PPF << std::endl;
-        Burea.executeForm(PPF);
+        PresidentialPardonForm pres("President");
+        std::cout << pres << std::endl;
+        Burea.signForm(pres);
+        std::cout << pres << std::endl;
+        Burea.executeForm(pres);
 
         std::cout << std::endl;
 
-        RobotomyRequestForm RRF("RRF");
-        std::cout << RRF << std::endl;
-        Burea.signForm(RRF);
-        std::cout << RRF << std::endl;
-        Burea.executeForm(RRF);
+        RobotomyRequestForm robot("Robot");
+        std::cout << robot << std::endl;
+        Burea.signForm(robot);
+        std::cout << robot << std::endl;
+        Burea.executeForm(robot);
 
         std::cout << std::endl;
 
-        ShrubberyCreationForm SCF("SCF");
-        std::cout << SCF << std::endl;
-        Burea.signForm(SCF);
-        std::cout << SCF << std::endl;
-        Burea.executeForm(SCF);
+        ShrubberyCreationForm Shrubbery("Shrubbery");
+        std::cout << Shrubbery << std::endl;
+        Burea.signForm(Shrubbery);
+        std::cout << Shrubbery << std::endl;
+        Burea.executeForm(Shrubbery);
     }
     catch(std::exception & e)
     {

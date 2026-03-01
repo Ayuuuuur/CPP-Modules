@@ -2,7 +2,7 @@ NAME = Bureaucrat
 CC = c++
 CFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC := 	main.cpp Bureaucrat.cpp Form.cpp  Bureaucrat.cpp\
+SRC := 	main.cpp Bureaucrat.cpp AForm.cpp\
 		PresidentialPardonForm.cpp RobotomyRequestForm.cpp\
 		ShrubberyCreationForm.cpp
 
