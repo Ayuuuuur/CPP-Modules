@@ -19,7 +19,7 @@ class Intern
         ~Intern();
 
         std::string getTarget() const;
-        AForm &makeForm(const std::string &form_name,const std::string &form_target);
+        AForm *makeForm(const std::string &form_name,const std::string &form_target);
 
         class InvalideForm : public std::exception
         {

@@ -22,7 +22,7 @@ std::string Intern::getTarget() const
     return (this->target);
 }
 
-AForm &Intern::makeForm(const std::string &form_name,const std::string &form_target)
+AForm *Intern::makeForm(const std::string &form_name,const std::string &form_target)
 {
     std::string arr[3] = {"presidential pardon", "robotomy request","shrubbery creation"};
     AForm *form = NULL;
@@ -53,7 +53,7 @@ AForm &Intern::makeForm(const std::string &form_name,const std::string &form_tar
         default:
             throw InvalideForm();
     }
-    return(*form);
+    return(form);
 }
 
 const char *Intern::InvalideForm::what()const throw()
