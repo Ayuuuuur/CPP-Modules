@@ -14,10 +14,8 @@ Bureaucrat::Bureaucrat(std::string name, int grade):name(name),grade(grade)
         this->grade = grade;
 }
 
-Bureaucrat::Bureaucrat(const Bureaucrat &obj): name(obj.name)
-{
-    *this = obj;
-}
+Bureaucrat::Bureaucrat(const Bureaucrat &obj): name(obj.name), grade(obj.grade) {}
+
 Bureaucrat &Bureaucrat::operator=(const Bureaucrat &obj)
 {
     this->grade = obj.getGrade();

@@ -6,33 +6,39 @@
 
 int main()
 {
+    AForm* form = NULL;
     try
     {
         Bureaucrat burea("Nada", 1);
         Intern o;
-        AForm* rrf;
-        rrf = o.makeForm("robotomy request", "Bender");
-        burea.signForm(*rrf);
-        rrf->execute(burea);
+        form = o.makeForm("robotomy request", "Bender");
+        burea.signForm(*form);
+        form->execute(burea);
+        delete form;  
+        form = NULL;
     }
     catch(std::exception & e)
     {
         std::cerr << "Error: " << e.what()<< std::endl;
+        if(form)
+            delete form;
     }
     std::cout << std::endl;
     try
     {
         Bureaucrat burea("Form", 1);
         Intern o;
-        AForm* rrf;
-        rrf = o.makeForm("Shrubbery", "Bender");
-        burea.signForm(*rrf);
-        rrf->execute(burea);
+        form = o.makeForm("Shrubbery", "Bender");
+        burea.signForm(*form);
+        form->execute(burea);
+        delete form;
+        form = NULL;
     }
     catch(const std::exception& e)
     {
         std::cerr << e.what() << '\n';
+        if(form)
+            delete form;
     }
-    
     return 0;
 }

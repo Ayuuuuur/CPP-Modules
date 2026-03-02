@@ -13,10 +13,8 @@ AForm::AForm(std::string name, int signG, int execG):name(name),signGrade(signG)
     sign = false;
 }
 
-AForm::AForm(const AForm &obj): name(obj.name),sign(false),signGrade(obj.signGrade), execGarde(obj.execGarde)
-{
-    *this = obj;
-}
+AForm::AForm(const AForm &obj): name(obj.name), sign(obj.sign), signGrade(obj.signGrade), execGarde(obj.execGarde) {}
+
 AForm &AForm::operator=(const AForm &obj)
 {
     sign = obj.getSign();

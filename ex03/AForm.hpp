@@ -16,7 +16,7 @@ class AForm{
         AForm(std::string name, int signG, int execG);
         AForm(const AForm &obj);
         AForm &operator=(const AForm &obj);
-        ~AForm();
+        virtual ~AForm();
 
         std::string getName() const;
 		bool getSign() const;
