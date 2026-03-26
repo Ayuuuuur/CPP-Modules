@@ -16,7 +16,7 @@ int main()
         std::cout << Burea1 << std::endl;        
 		Burea1.decrementGrade();
     }
-    catch (std::exception& e) {
+    catch (std::exception &e) {
         std::cerr << e.what() << std::endl;
     }
     std::cout << std::endl;

@@ -19,7 +19,6 @@ Bureaucrat::Bureaucrat(const Bureaucrat &obj): name(obj.name), grade(obj.grade) 
 
 Bureaucrat &Bureaucrat::operator=(const Bureaucrat &obj)
 {
-    this->name = obj.getName();
     this->grade = obj.getGrade();
     return *this;
 }

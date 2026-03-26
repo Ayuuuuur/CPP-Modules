@@ -7,29 +7,37 @@ int main()
 {
     try
     {
-        Bureaucrat Burea("Burea", 3);
+        Bureaucrat Burea("Burea", 4);
+            PresidentialPardonForm pres("President");
+            std::cout << Burea << std::endl;
+            std::cout << pres << std::endl;
+
+            std::cout << std::endl;
+
+            Burea.signForm(pres);
+            Burea.executeForm(pres);    
+
+        std::cout << std::endl;
+
+            RobotomyRequestForm robot("Robot");
+            std::cout << robot << std::endl;
+
+            std::cout << std::endl;
         
-        PresidentialPardonForm pres("President");
-        std::cout << pres << std::endl;
-        Burea.signForm(pres);
-        std::cout << pres << std::endl;
-        Burea.executeForm(pres);
+            Burea.signForm(robot);
+            Burea.executeForm(robot);
 
         std::cout << std::endl;
+        
+            ShrubberyCreationForm Shrubbery("Shrubbery");
+            std::cout << Shrubbery << std::endl;
 
-        RobotomyRequestForm robot("Robot");
-        std::cout << robot << std::endl;
-        Burea.signForm(robot);
-        std::cout << robot << std::endl;
-        Burea.executeForm(robot);
+            std::cout << std::endl;
 
-        std::cout << std::endl;
-
-        ShrubberyCreationForm Shrubbery("Shrubbery");
-        std::cout << Shrubbery << std::endl;
-        Burea.signForm(Shrubbery);
-        std::cout << Shrubbery << std::endl;
-        Burea.executeForm(Shrubbery);
+            Burea.signForm(Shrubbery);
+            Burea.executeForm(Shrubbery);
+        
+        std::cout << std::endl;        
     }
     catch(std::exception & e)
     {

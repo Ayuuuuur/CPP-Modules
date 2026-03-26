@@ -17,7 +17,7 @@ int main()
         delete form;  
         form = NULL;
     }
-    catch(std::exception & e)
+    catch(std::exception &e)
     {
         std::cerr << "Error: " << e.what()<< std::endl;
         if(form)
@@ -28,13 +28,13 @@ int main()
     {
         Bureaucrat burea("Form", 1);
         Intern o;
-        form = o.makeForm("Shrubbery", "Bender");
+        form = o.makeForm("presidential pardo", "Bender");
         burea.signForm(*form);
         form->execute(burea);
         delete form;
         form = NULL;
     }
-    catch(const std::exception& e)
+    catch(std::exception &e)
     {
         std::cerr << e.what() << '\n';
         if(form)
