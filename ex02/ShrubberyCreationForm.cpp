@@ -32,15 +32,14 @@ void ShrubberyCreationForm::execute(Bureaucrat const &obj) const
             std::ofstream ofs((target + "_shrubbery").c_str());;
             if (ofs.is_open())
             {
-            ofs << "       _\\/_\n"
-                << "        /\\\n"
-                << "       /  \\\n"
-                << "      /____\\\n"
-                << "        ||\n"
-                << "        ||\n"
-                << "~~~~~~||||||||~~~~~~"<< std::endl;
-            
-            ofs.close();
+                ofs << "       _\\/_\n"
+                    << "        /\\\n"
+                    << "       /  \\\n"
+                    << "      /____\\\n"
+                    << "        ||\n"
+                    << "        ||\n"
+                    << "~~~~~~||||||||~~~~~~"<< std::endl;
+                ofs.close();
             }
             else
                 throw std::runtime_error("Problem in " + target + "_shrubbery File");

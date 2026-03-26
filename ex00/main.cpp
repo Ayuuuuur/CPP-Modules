@@ -7,7 +7,7 @@ int main()
         std::cout << Burea << std::endl;
         Burea.incrementGrade();
     }
-    catch (std::exception& e) {
+    catch (std::exception &e) {
         std::cerr << e.what() << std::endl;
     }
     std::cout << std::endl;
@@ -21,7 +21,7 @@ int main()
     }
     std::cout << std::endl;
     try {
-        Bureaucrat Burea2("Burea2", 15);
+        Bureaucrat Burea2("Burea2", 0);
         std::cout << Burea2 << std::endl;        
 		Burea2.decrementGrade();
     }

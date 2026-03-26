@@ -53,12 +53,12 @@ void Form::beSigned(Bureaucrat &obj)
 
 const char *Form::GradeTooHighException::what() const throw()
 {
-    return ("the grade is High");
+    return ("the Form's grade is High");
 }
 
 const char *Form::GradeTooLowException::what() const throw()
 {
-    return ("the grade is low");
+    return ("the Form grade is low");
 }
 
 std::ostream &operator<<(std::ostream &os, const Form &obj)

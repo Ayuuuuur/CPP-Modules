@@ -48,12 +48,12 @@ void Bureaucrat::decrementGrade()
 
 const char *Bureaucrat::GradeTooHighException::what() const throw()
 {
-    return ("the grade is High");
+    return ("the Bureaucrat's grade is High");
 }
 
 const char *Bureaucrat::GradeTooLowException::what() const throw()
 {
-    return ("the grade is low");
+    return ("the Bureaucrat's grade is low");
 }
 
 void Bureaucrat::signForm(Form &obj)
