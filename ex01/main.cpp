@@ -5,7 +5,7 @@ int main()
 {
     try
     {
-        Form form("MyForm",0, 2);
+        Form form("MyForm",5, 5);
         std::cout << form << std::endl;
         std::cout << std::endl;
         Bureaucrat Burea("Burea", 2);
