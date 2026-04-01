@@ -8,7 +8,7 @@ Base::~Base(){};
 Base *generate(void)
 {
     int num = std::time(0) % 3;
-
+    
     if(num == 0)
         return new A; 
     else if(num == 1)

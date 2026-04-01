@@ -8,13 +8,15 @@ int main()
 
     std::cout << "Original pointer : " << &data << std::endl;
     std::cout << "Original value   : " << data.val << std::endl;
+    std::cout << std::endl;
 
     uintptr_t raw = Serializer::serialize(&data);
-    std::cout << "Serialized       : 0x" << std::hex << raw << std::endl;
+    std::cout << "Serialized       : " << raw << std::endl;
+    std::cout << std::endl;
 
     Data *ptr = Serializer::deserialize(raw);
     std::cout << "Deserialized ptr : " << ptr << std::endl;
-    std::cout << "Deserialized val : " << std::dec << ptr->val << std::endl;
+    std::cout << "Deserialized val : " << ptr->val << std::endl;
 
     std::cout << "\n--- Comparison ---" << std::endl;
     if (ptr == &data)
