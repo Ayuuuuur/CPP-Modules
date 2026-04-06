@@ -16,7 +16,7 @@ class Array
         Array &operator=(const Array &obj);
         ~Array();
 
-        T &operator[](int n)const ;
+        T &operator[](unsigned int n)const ;
         unsigned int size()const;
 
 };
@@ -31,7 +31,7 @@ Array<T>::Array(unsigned int n){
     arr = new T[n];
     len = n;
     for(unsigned int i =0; i < n; i++)
-        arr[i] = 0;
+        arr[i] = T();
 }
 
 template <typename T>
@@ -54,7 +54,6 @@ Array<T>& Array<T>::operator=(const Array &obj){
     }
     return *this;
 }
-
 template <typename T>
 Array<T>::~Array()
 {
@@ -68,9 +67,9 @@ unsigned int Array<T>::size()const
 }
 
 template <typename T>
-T&  Array<T>::operator[](int n) const
+T&  Array<T>::operator[](unsigned int n) const
 {
-    if((unsigned int)n >= len || n < 0)
+    if(n >= len || n < 0)
         throw std::out_of_range("index is out of bounds");
     return arr[n];
 }

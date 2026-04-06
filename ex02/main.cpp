@@ -7,12 +7,12 @@ int main() {
     a[1] = 2;
     a[2] = 3;
 
-    Array<int> b(a); // copy
+    Array<int> b(a); 
 
     a[0] = 99;
 
     std::cout << "a[0] = " << a[0] << std::endl;
-    std::cout << "b[0] = " << b[0] << std::endl; // should NOT be 99
+    std::cout << "b[0] = " << b[0] << std::endl;
 
     try {
         std::cout << a[2] << std::endl;
