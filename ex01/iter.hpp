@@ -9,7 +9,7 @@ void print(const T &p)
     std::cout << p << std::endl;
 }
 template <typename T , typename F>
-void iter(T *adr, size_t len, F fun)
+void iter(T *adr, const size_t len, F fun)
 {
     if(adr)
     {

@@ -11,7 +11,7 @@ int main( void )
     std::cout << "max( a, b ) = " << ::max( a, b ) << std::endl;
 
     std::string c = "str1";
-    std::string d = "str1";
+    std::string d = "str2";
 
     std::cout << "Before ==> c = " << c << ", d = " << d << std::endl;
     ::swap(c, d);

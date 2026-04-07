@@ -16,7 +16,8 @@ int main() {
 
     try {
         std::cout << a[2] << std::endl;
-    } catch (std::exception &e) {
+    } 
+    catch (std::exception &e) {
         std::cout << "Exception: " << e.what() << std::endl;
     }
 

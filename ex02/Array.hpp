@@ -20,6 +20,7 @@ class Array
         unsigned int size()const;
 
 };
+
 template <typename T>
 Array<T>::Array(){
     len = 0;
