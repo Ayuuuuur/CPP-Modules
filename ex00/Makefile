@@ -1,4 +1,4 @@
-NAME = whatever
+NAME = easyfind
 CC = c++
 CFLAGS = -Wall -Wextra -Werror -std=c++98
 
