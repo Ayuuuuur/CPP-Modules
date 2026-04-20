@@ -8,7 +8,7 @@
 class Span
 {
     private :
-        int max;
+        unsigned int max;
         unsigned int num;
         std::vector<int> arr;
     public :
@@ -19,13 +19,13 @@ class Span
         ~Span();
 
         void addNumber(int number);
-        int shortestSpan();
-        int longestSpan();
-        void fullspan(std::vector<int>::iterator begin,std::vector<int>::iterator end);
+        size_t shortestSpan();
+        size_t longestSpan();
+        void fillspan(std::vector<int>::iterator begin,std::vector<int>::iterator end);
         class Error : public std::exception
         {
             public:
-                const char *what() const
+                const char *what() const throw()
                 {
                     return "Invalide size";
                 }
