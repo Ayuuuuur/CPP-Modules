@@ -22,6 +22,7 @@ class Span
         size_t shortestSpan();
         size_t longestSpan();
         void fillspan(std::vector<int>::iterator begin,std::vector<int>::iterator end);
+
         class Error : public std::exception
         {
             public:
