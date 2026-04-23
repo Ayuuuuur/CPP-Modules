@@ -3,24 +3,24 @@ int main()
 {
     std::cout << "── MutantStack output ──" << std::endl;
 
-    MutantStack<int> mstack;
+    MutantStack<int> m;
 
-    mstack.push(5);
-    mstack.push(17);
+    m.push(5);
+    m.push(17);
 
-    std::cout << mstack.top() << std::endl;
+    std::cout << "top : " << m.top() << std::endl;
 
-    mstack.pop();
+    m.pop();
 
-    std::cout << mstack.size() << std::endl;
+    std::cout << "size : "<< m.size() << std::endl;
     
-    mstack.push(3);
-    mstack.push(5);
-    mstack.push(737);
-    mstack.push(0);
+    m.push(3);
+    m.push(5);
+    m.push(737);
+    m.push(0);
 
-    MutantStack<int>::iterator it = mstack.begin();
-    MutantStack<int>::iterator ite = mstack.end();
+    MutantStack<int>::iterator it = m.begin();
+    MutantStack<int>::iterator ite = m.end();
 
     ++it;
     --it;
@@ -29,7 +29,7 @@ int main()
         std::cout << *it << std::endl;
         ++it;
     }
-    std::stack<int> s(mstack);
+    std::stack<int> s(m);
 
     std::cout << "\n── Same output using std::list ──" << std::endl;
  
@@ -38,11 +38,11 @@ int main()
     lst.push_back(5);
     lst.push_back(17);
  
-    std::cout << lst.back() << std::endl;    // 17
+    std::cout << "top : " << lst.back() << std::endl;
  
     lst.pop_back();
  
-    std::cout << lst.size() << std::endl;    // 1
+    std::cout << "size : " << lst.size() << std::endl;
  
     lst.push_back(3);
     lst.push_back(5);

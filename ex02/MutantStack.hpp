@@ -11,12 +11,11 @@ class MutantStack : public std::stack<T>
 {
     public:
         MutantStack();
-        MutantStack(const MutantStack<T>& other);
-        MutantStack<T>& operator=(const MutantStack<T>& other);
+        MutantStack(const MutantStack<T>& obj);
+        MutantStack<T>& operator=(const MutantStack<T>& obj);
         ~MutantStack();
 
         typedef typename std::stack<T>::container_type::iterator iterator;
-
         iterator begin();
         iterator end();
 };
@@ -25,13 +24,13 @@ template <typename T>
 MutantStack<T>::MutantStack() {}
 
 template <typename T>
-MutantStack<T>::MutantStack(const MutantStack<T>& other) : std::stack<T>(other) {}
+MutantStack<T>::MutantStack(const MutantStack<T>& obj) : std::stack<T>(obj) {}
 
 template <typename T>
-MutantStack<T>& MutantStack<T>::operator=(const MutantStack<T>& other)
+MutantStack<T>& MutantStack<T>::operator=(const MutantStack<T>& obj)
 {
-    if (this != &other)
-        std::stack<T>::operator=(other);
+    if (this != &obj)
+        std::stack<T>::operator = (obj);
     return *this;
 }
 
