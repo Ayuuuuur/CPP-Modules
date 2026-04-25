@@ -58,8 +58,8 @@ void Span::fillspan(std::vector<int>::iterator begin, std::vector<int>::iterator
 {
     if (num + (std::distance(begin, end)) > max)
         throw Error();
-    num += end - begin;
     arr.insert(arr.end(), begin, end);
+    num += end - begin;
 }
 
 

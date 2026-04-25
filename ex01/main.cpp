@@ -22,7 +22,7 @@ int main()
     std::cout << std::endl;
     try
     {
-        Span sp2 = Span(6);
+        Span sp2 = Span(5);
 
         std::vector<int> source;
         source.push_back(100);
